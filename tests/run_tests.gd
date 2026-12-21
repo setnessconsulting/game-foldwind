@@ -42,6 +42,7 @@ func _initialize() -> void:
 	_test_rng_is_reproducible()
 	_test_rng_differs_by_seed()
 	_test_seeded_gates_are_reproducible()
+	_test_seeded_input_replay_is_reproducible()
 	_test_no_nan_under_fuzz()
 	_test_gate_count_is_bounded()
 	_test_distance_score()
@@ -374,6 +375,21 @@ func _test_seeded_gates_are_reproducible() -> void:
 			if absf(float(a.gates[i]["gap_y"]) - float(b.gates[i]["gap_y"])) > 0.001:
 				same = false
 	_check(same, "same seed produces the same gates")
+
+
+func _test_seeded_input_replay_is_reproducible() -> void:
+	_begin("seeded input replay is reproducible")
+	var a := _new_sim(490)
+	var b := _new_sim(490)
+	for tick in range(360):
+		var flap_pressed := tick % 90 == 0
+		var glide_held := tick % 60 >= 45
+		a.step_fixed(flap_pressed, glide_held)
+		b.step_fixed(flap_pressed, glide_held)
+		_check(a.get_snapshot() == b.get_snapshot(), "replay states match after tick %d" % tick)
+	_check(a.alive, "both simulations remain active for the full replay")
+	_eq(a.flaps, 4, "scheduled flap inputs were applied")
+	_check(a.gliding, "scheduled glide input was applied")
 
 
 func _test_no_nan_under_fuzz() -> void:
