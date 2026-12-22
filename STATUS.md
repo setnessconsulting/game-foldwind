@@ -1,5 +1,7 @@
 # Repository status — Foldwind
 
+> **ARCHIVED 2026-12-22.** The owner decided to retire Foldwind; this repository is archived read-only. The status below is the historical pre-retirement snapshot.
+
 **Last updated:** 2026-11-15 (public identity renamed to Foldwind)
 **Main:** `c24a04d42d9d09c3e71a4dd587858dee13fd08fd`
 **Jira epic:** [GAME-486](https://setnessconsulting.atlassian.net/browse/GAME-486)
