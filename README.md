@@ -1,5 +1,7 @@
 # Foldwind
 
+> **ARCHIVED 2026-12-22.** This repository is read-only and retained for history. The owner decided to retire Foldwind: the games-site catalog entry and `/foldwind/` routes were removed (games-site PR #104, merge `b26af95`), the portfolio registry marks it archived, and GAME-486 was closed Wont Do. It was a Gate 0 foundation prototype with no release, hosted preview, or R2 prefix. No successor repository exists; no further changes are planned.
+
 [![game-pr-fast](https://github.com/setnessconsulting/game-foldwind/actions/workflows/game-pr-fast.yml/badge.svg)](https://github.com/setnessconsulting/game-foldwind/actions/workflows/game-pr-fast.yml)
 
 **A paper crane's flight.** Foldwind is an original one-button flight game for Windows, built with Godot 4.7.2. Tap to flap, hold to tuck into a glide, ride wind ribbons, thread living gates, and relight the lanterns before the storm folds the sky shut.
